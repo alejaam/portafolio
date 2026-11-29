@@ -25,6 +25,7 @@ export const es: Content = {
   },
   sections: {
     projects: { id: 'proyectos', label: 'Proyectos' },
+    about: { id: 'sobre-mi', label: 'Sobre mí' },
     experience: { id: 'experiencia', label: 'Experiencia' },
     contact: { id: 'contacto', label: 'Contacto' },
   },
@@ -39,6 +40,13 @@ export const es: Content = {
       { label: 'GitHub', href: GITHUB_URL },
       { label: 'LinkedIn', href: LINKEDIN_URL },
       { label: 'Contacto', href: `mailto:${EMAIL}`, primary: true },
+    ],
+  },
+  about: {
+    paragraphs: [
+      'Soy backend engineer y trabajo sobre todo con Go. Antes de escribir código me gusta entender qué problema hay de fondo y si resolverlo de verdad le sirve a alguien; muchas veces la mejor decisión es hacer menos. Cuando ya está claro, busco algo que funcione, lo pongo en producción y lo mejoro con lo que voy aprendiendo.',
+      'Lo que más me atrae es lo que pasa cuando un sistema crece: qué falla primero, cómo se reparte la carga y cómo se diseña para que un fallo no sea un desastre. También me interesa cómo los agentes de IA pueden formar parte del proceso de desarrollo, y por eso construyo devagentx.',
+      'Aporto más donde el problema todavía no está del todo definido y hay que ayudar a aclararlo antes de construir.',
     ],
   },
   now: {

@@ -8,7 +8,7 @@ export const getStaticPaths = (() =>
   LANGS.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
 
 const content = getContent(Astro.params.lang as Lang);
-const { hero, now, stats, projects, experience, stack, contact, sections } = content;
+const { hero, now, about, stats, projects, experience, stack, contact, sections } = content;
 ---
 
 <BaseLayout content={content}>
@@ -85,7 +85,22 @@ const { hero, now, stats, projects, experience, stack, contact, sections } = con
       </ul>
     </section>
 
-    {/* 5. Experiencia + con qué trabajo */}
+    {/* 5. Sobre mí + con qué trabajo */}
+    <div class="row row--about" data-row="about">
+      <section class="cell cell--about" id={sections.about.id} aria-labelledby="about-title">
+        <h2 class="label" id="about-title">{sections.about.label}</h2>
+        {about.paragraphs.map((text) => <p class="about__text">{text}</p>)}
+      </section>
+      <section class="cell cell--alt cell--stack" aria-labelledby="stack-title">
+        <h2 class="label" id="stack-title">{stack.label}</h2>
+        <p class="stack__main">{stack.main}</p>
+        <ul class="stack__list">
+          {stack.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+    </div>
+
+    {/* 6. Experiencia */}
     <div class="row row--experience" data-row="experience">
       <section class="cell cell--experience" id={sections.experience.id} aria-labelledby="experience-title">
         <h2 class="label" id="experience-title">{sections.experience.label}</h2>
@@ -105,16 +120,10 @@ const { hero, now, stats, projects, experience, stack, contact, sections } = con
           }
         </ol>
       </section>
-      <section class="cell cell--alt cell--stack" aria-labelledby="stack-title">
-        <h2 class="label" id="stack-title">{stack.label}</h2>
-        <p class="stack__main">{stack.main}</p>
-        <ul class="stack__list">
-          {stack.items.map((item) => <li>{item}</li>)}
-        </ul>
-      </section>
     </div>
 
-    {/* 6. Contacto */}
+
+    {/* 7. Contacto */}
     <section class="row row--contact" id={sections.contact.id} aria-labelledby="contact-title" data-row="contact">
       <h2 class="sr-only" id="contact-title">{sections.contact.label}</h2>
       <div class="cell cell--terminal" role="img" aria-label={contact.terminal.alt}>
