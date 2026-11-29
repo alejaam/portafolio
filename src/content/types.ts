@@ -47,21 +47,40 @@ export interface Content {
     role: string;
     meta: string;
   };
-  featured: {
-    label: string;
-    status: string;
-    title: string;
-    text: string;
-    stagesLabel: string;
-    stages: { name: string; highlight?: boolean }[];
-    stack: string;
-    cta: Link;
-  };
   stats: { label: string; value: string; text: string }[];
   projects: {
-    /** Texto para lectores de pantalla que acompaña a cada enlace. */
-    linkHint: string;
-    items: { label: string; name: string; description: string; stack: string; href: string }[];
+    /** Nombre accesible del carrusel (región desplazable). */
+    carouselLabel: string;
+    openLabel: string;
+    closeLabel: string;
+    decisionsLabel: string;
+    stackLabel: string;
+    stagesLabel: string;
+    codeLabel: string;
+    imagePending: string;
+    /**
+     * Lista editable: cambiar, agregar o reordenar proyectos es editar este
+     * arreglo. Sin tope; el carrusel se desliza.
+     */
+    items: {
+      /** Identificador estable: forma el id del pop-up. */
+      slug: string;
+      label: string;
+      name: string;
+      status?: string;
+      /** Una línea, para la tarjeta. */
+      tagline: string;
+      /** Texto completo, para el pop-up. */
+      description: string;
+      stack: string;
+      decisions: string[];
+      stages?: { name: string; highlight?: boolean }[];
+      /** Repo público; si falta, el pop-up muestra `note`. */
+      code?: string;
+      note?: string;
+      /** Captura; si falta, se muestra el placeholder. */
+      image?: { src: string; alt: string };
+    }[];
   };
   experience: {
     items: { dates: string; role: string; company: string; text: string }[];

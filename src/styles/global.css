@@ -155,7 +155,7 @@ a {
 }
 
 @media (min-width: 640px) {
-  .row--projects {
+  .row--stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .row--contact {
@@ -169,12 +169,8 @@ a {
 
 @media (min-width: 960px) {
   .row--hero,
-  .row--featured,
   .row--experience {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  }
-  .row--projects {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .row--contact {
     grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
@@ -350,23 +346,7 @@ a {
   font-size: 14px;
 }
 
-/* ───────── Proyecto principal y cifras ───────── */
-
-.cell--featured {
-  display: grid;
-  gap: 20px;
-}
-
-.featured__title {
-  font-size: clamp(34px, 4vw, 52px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-.featured__text {
-  max-width: 60ch;
-}
+/* ───────── Cifras y etapas del flujo ───────── */
 
 .stages {
   display: flex;
@@ -385,15 +365,6 @@ a {
 .stages__item--on {
   background: var(--c-ink);
   color: var(--c-on-ink);
-}
-
-.featured__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  margin-top: 8px;
 }
 
 .button {
@@ -433,25 +404,61 @@ a {
   color: var(--c-text-muted);
 }
 
-/* ───────── Proyectos ───────── */
+/* ───────── Proyectos: carrusel y pop-up ───────── */
 
-.cell--project {
+.carousel {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: var(--touch);
-  text-decoration: none;
+  gap: var(--line);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  background: var(--c-ink);
+  list-style: none;
 }
-.cell--project:hover {
+.carousel > li {
+  display: flex;
+  flex: 1 0 min(86%, 380px);
+  scroll-snap-align: start;
+}
+
+.project-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.project-card:hover {
   background: var(--c-cell-alt);
 }
-.cell--project:focus-visible,
-.cell--link:focus-visible {
+.project-card:focus-visible {
   outline-offset: -4px;
 }
 
+.project__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: var(--line) solid var(--c-ink);
+  object-fit: cover;
+}
+.project__image--placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--c-cell-alt);
+  color: var(--c-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .project__name {
-  margin-top: 12px;
+  margin-top: 6px;
   font-size: 24px;
   font-weight: 700;
   line-height: 1.1;
@@ -461,6 +468,67 @@ a {
 .project__stack {
   margin-top: auto;
   padding-top: 12px;
+}
+
+.project__open {
+  font-weight: 500;
+}
+
+.project-dialog {
+  width: min(720px, calc(100% - 2 * var(--page-gutter)));
+  max-height: calc(100dvh - 2 * var(--page-gutter));
+  margin: auto;
+  padding: 0;
+  border: var(--line) solid var(--c-ink);
+  background: var(--c-bg);
+  color: var(--c-ink);
+  overflow-y: auto;
+}
+.project-dialog::backdrop {
+  background: rgb(20 20 20 / 0.55);
+}
+
+.dialog__body {
+  display: grid;
+  gap: 16px;
+  padding: var(--cell-pad);
+}
+
+.dialog__title {
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.dialog__text {
+  max-width: 60ch;
+}
+
+.decisions {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.1em;
+  list-style: square;
+}
+
+.dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dialog__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
 }
 
 /* ───────── Experiencia y stack ───────── */

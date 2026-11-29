@@ -8,7 +8,7 @@ export const getStaticPaths = (() =>
   LANGS.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
 
 const content = getContent(Astro.params.lang as Lang);
-const { hero, now, featured, stats, projects, experience, stack, contact, sections } = content;
+const { hero, now, stats, projects, experience, stack, contact, sections } = content;
 ---
 
 <BaseLayout content={content}>
@@ -42,59 +42,47 @@ const { hero, now, featured, stats, projects, experience, stack, contact, sectio
       </aside>
     </div>
 
-    {/* 3. Proyecto principal + cifras */}
-    <div class="row row--featured" data-row="featured">
-      <section class="cell cell--featured" aria-labelledby="featured-title">
-        <div class="cell__labels">
-          <p class="label">{featured.label}</p>
-          <p class="label">{featured.status}</p>
-        </div>
-        <h2 class="featured__title" id="featured-title">{featured.title}</h2>
-        <p class="featured__text">{featured.text}</p>
-        <ol class="stages" aria-label={featured.stagesLabel}>
-          {
-            featured.stages.map((stage) => (
-              <li class:list={['stages__item', { 'stages__item--on': stage.highlight }]}>
-                {stage.name}
-              </li>
-            ))
-          }
-        </ol>
-        <div class="featured__foot">
-          <p class="meta">{featured.stack}</p>
-          <a class="button" href={featured.cta.href}>{featured.cta.label}</a>
-        </div>
-      </section>
-      <div class="stack-col">
-        {
-          stats.map((stat) => (
-            <div class="cell cell--stat">
-              <p class="label">{stat.label}</p>
-              <p class="stat__value">{stat.value}</p>
-              <p class="stat__text">{stat.text}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-
-    {/* 4. Proyectos */}
-    <section class="row row--projects" id={sections.projects.id} aria-labelledby="projects-title" data-row="projects">
-      <h2 class="sr-only" id="projects-title">{sections.projects.label}</h2>
+    {/* 3. Cifras */}
+    <div class="row row--stats" data-row="stats">
       {
-        projects.items.map((project) => (
-          <a class="cell cell--project" href={project.href}>
-            <span class="label">{project.label}</span>
-            <span class="project__name">
-              {project.name}
-              <span aria-hidden="true"> ↗</span>
-            </span>
-            <span class="project__desc">{project.description}</span>
-            <span class="meta project__stack">{project.stack}</span>
-            <span class="sr-only">{projects.linkHint}</span>
-          </a>
+        stats.map((stat) => (
+          <div class="cell cell--stat">
+            <p class="label">{stat.label}</p>
+            <p class="stat__value">{stat.value}</p>
+            <p class="stat__text">{stat.text}</p>
+          </div>
         ))
       }
+    </div>
+
+    {/* 4. Proyectos: carrusel de tarjetas; cada una abre un pop-up */}
+    <section class="row row--projects" id={sections.projects.id} aria-labelledby="projects-title" data-row="projects">
+      <h2 class="sr-only" id="projects-title">{projects.carouselLabel}</h2>
+      <ul class="carousel">
+        {
+          projects.items.map((project) => (
+            <li>
+              <button class="cell project-card" type="button" data-dialog={`project-${project.slug}`}>
+                {project.image ? (
+                  <img class="project__image" src={project.image.src} alt={project.image.alt} loading="lazy" />
+                ) : (
+                  <span class="project__image project__image--placeholder" aria-hidden="true">
+                    {projects.imagePending}
+                  </span>
+                )}
+                <span class="label">{project.label}</span>
+                <span class="project__name">{project.name}</span>
+                <span class="project__desc">{project.tagline}</span>
+                <span class="meta project__stack">{project.stack}</span>
+                <span class="project__open">
+                  {projects.openLabel}
+                  <span aria-hidden="true"> →</span>
+                </span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     {/* 5. Experiencia + con qué trabajo */}
@@ -150,4 +138,61 @@ const { hero, now, featured, stats, projects, experience, stack, contact, sectio
       </ul>
     </section>
   </main>
+  {
+    projects.items.map((project) => (
+      <dialog class="project-dialog" id={`project-${project.slug}`} aria-labelledby={`project-${project.slug}-title`}>
+        <div class="dialog__body">
+          <div class="dialog__head">
+            <p class="label">
+              {project.label}
+              {project.status && <span> · {project.status}</span>}
+            </p>
+            <button class="button button--outline" type="button" data-close>{projects.closeLabel}</button>
+          </div>
+          <h3 class="dialog__title" id={`project-${project.slug}-title`}>{project.name}</h3>
+          {project.image ? (
+            <img class="project__image" src={project.image.src} alt={project.image.alt} loading="lazy" />
+          ) : (
+            <span class="project__image project__image--placeholder" aria-hidden="true">
+              {projects.imagePending}
+            </span>
+          )}
+          <p class="dialog__text">{project.description}</p>
+          {project.stages && (
+            <ol class="stages" aria-label={projects.stagesLabel}>
+              {project.stages.map((stage) => (
+                <li class:list={['stages__item', { 'stages__item--on': stage.highlight }]}>{stage.name}</li>
+              ))}
+            </ol>
+          )}
+          <p class="meta"><span class="label">{projects.stackLabel}</span> {project.stack}</p>
+          <h4 class="label">{projects.decisionsLabel}</h4>
+          <ul class="decisions">
+            {project.decisions.map((decision) => <li>{decision}</li>)}
+          </ul>
+          <div class="dialog__foot">
+            {project.code && <a class="button" href={project.code}>{projects.codeLabel}</a>}
+            {!project.code && project.note && <p class="meta">{project.note}</p>}
+          </div>
+        </div>
+      </dialog>
+    ))
+  }
 </BaseLayout>
+
+<script>
+  // Abre el pop-up de la tarjeta; el <dialog> nativo maneja Esc y el foco.
+  document.querySelectorAll<HTMLButtonElement>('[data-dialog]').forEach((card) => {
+    card.addEventListener('click', () => {
+      const dialog = document.getElementById(card.dataset.dialog ?? '');
+      if (dialog instanceof HTMLDialogElement) dialog.showModal();
+    });
+  });
+  document.querySelectorAll<HTMLDialogElement>('dialog.project-dialog').forEach((dialog) => {
+    dialog.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      // Cierra con el botón o al hacer clic en el fondo (fuera del contenido).
+      if (target === dialog || target.closest('[data-close]')) dialog.close();
+    });
+  });
+</script>
