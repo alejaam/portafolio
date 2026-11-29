@@ -66,13 +66,13 @@ test('el contenido cambia de idioma', () => {
 });
 
 for (const lang of ['es', 'en']) {
-  test(`/${lang}/ tiene la cabecera y las cinco filas del bento en orden`, () => {
+  test(`/${lang}/ tiene la cabecera y las seis filas del bento en orden`, () => {
     const html = page(`/${lang}/`);
     const header = html.indexOf('<header');
     const main = html.indexOf('<main');
     assert.ok(header > -1 && main > header, 'la cabecera va antes de <main>');
     const rows = [...html.matchAll(/\bdata-row="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(rows, ['hero', 'stats', 'projects', 'experience', 'contact']);
+    assert.deepEqual(rows, ['hero', 'stats', 'projects', 'about', 'experience', 'contact']);
   });
 
   test(`/${lang}/ enlaza el contacto`, () => {
@@ -93,7 +93,7 @@ for (const lang of ['es', 'en']) {
     const nav = html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/);
     assert.ok(nav, 'no se encontró el menú');
     const anchors = [...nav[0].matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
-    assert.equal(anchors.length, 3);
+    assert.equal(anchors.length, 4);
     for (const id of anchors) assert.match(html, new RegExp(`\\bid="${id}"`));
   });
 }

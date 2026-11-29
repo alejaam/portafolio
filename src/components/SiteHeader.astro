@@ -8,7 +8,7 @@ interface Props {
 const { content } = Astro.props;
 const { header, lang, sections } = content;
 const pathname = Astro.url.pathname;
-const navItems = [sections.projects, sections.experience, sections.contact];
+const navItems = [sections.projects, sections.about, sections.experience, sections.contact];
 ---
 
 <header class="cell site-header">

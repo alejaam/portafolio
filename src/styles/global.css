@@ -169,7 +169,7 @@ a {
 
 @media (min-width: 960px) {
   .row--hero,
-  .row--experience {
+  .row--about {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
   .row--contact {
@@ -532,6 +532,16 @@ body:has(dialog[open]) {
 }
 
 /* ───────── Experiencia y stack ───────── */
+
+.cell--about {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.about__text {
+  max-width: 62ch;
+}
 
 .cell--experience {
   display: grid;

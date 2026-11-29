@@ -28,6 +28,7 @@ export interface Content {
   /** Anclas de las secciones (en el idioma de la URL) y su texto en el menú. */
   sections: {
     projects: { id: string; label: string };
+    about: { id: string; label: string };
     experience: { id: string; label: string };
     contact: { id: string; label: string };
   };
@@ -41,6 +42,10 @@ export interface Content {
     support: string;
     /** Botones, en este orden. El del CV se agrega cuando exista la página. */
     actions: { label: string; href: string; primary?: boolean }[];
+  };
+  about: {
+    /** Párrafos de "Sobre mí", en orden. */
+    paragraphs: string[];
   };
   now: {
     label: string;
