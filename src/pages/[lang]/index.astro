@@ -19,7 +19,19 @@ const { hero, now, featured, stats, projects, experience, stack, contact, sectio
       <section class="cell cell--hero" aria-labelledby="hero-title">
         <p class="label">{hero.label}</p>
         <h1 class="hero__title" id="hero-title">{hero.title}</h1>
-        <p class="hero__lead">{hero.lead}</p>
+        <p class="hero__value">{hero.value}</p>
+        <p class="hero__lead">{hero.support}</p>
+        <ul class="hero__actions">
+          {
+            hero.actions.map((action) => (
+              <li>
+                <a class={action.primary ? 'button' : 'button button--outline'} href={action.href}>
+                  {action.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </section>
       <aside class="cell cell--accent" aria-labelledby="now-label">
         <p class="label label--ink" id="now-label">{now.label}</p>

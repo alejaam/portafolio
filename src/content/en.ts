@@ -5,20 +5,20 @@ import {
 } from './contact';
 import type { Content } from './types';
 
-/** PENDIENTE: project and measurable outcome for the current role (Javier provides it). */
+/** PENDIENTE: project and measurable outcome for the current role (Alejandro provides it). */
 const PENDIENTE_CURRENT_ROLE = '[pending: project and measurable outcome]';
 
 export const en: Content = {
   lang: 'en',
   meta: {
-    title: 'Javier Alamar · Go Backend Engineer',
+    title: 'Alejandro Alamar · Go Backend Engineer',
     description:
-      'Javier Alamar, backend Software Engineer working in Go. Five-plus years at Mercado Libre, plus tools that put AI agents to work writing code.',
+      'Alejandro Alamar, Go Backend Engineer. Five-plus years building high-demand systems at Mercado Libre, plus tools that put AI agents to work writing code.',
     skipLabel: 'Skip to content',
   },
   header: {
-    name: 'Javier Alamar',
-    homeLabel: 'Javier Alamar, home',
+    name: 'Alejandro Alamar',
+    homeLabel: 'Alejandro Alamar, home',
     navLabel: 'Sections',
     langSwitchLabel: 'Language',
     langNames: { es: 'Español', en: 'English' },
@@ -29,9 +29,17 @@ export const en: Content = {
     contact: { id: 'contact', label: 'Contact' },
   },
   hero: {
-    label: 'Software Engineer · Backend · Go',
-    title: 'Go backends for systems millions of people rely on.',
-    lead: 'I’ve spent five-plus years at Mercado Libre. On my own time, I build tools that get AI agents writing code.',
+    label: 'Backend Engineer · Go',
+    title: 'Alejandro Alamar',
+    value:
+      'I understand the problem before proposing a solution, then ship something that works first so we can improve it after.',
+    support:
+      'Five-plus years building and maintaining high-demand systems at Mercado Libre, currently a Software Engineer.',
+    actions: [
+      { label: 'GitHub', href: GITHUB_URL },
+      { label: 'LinkedIn', href: LINKEDIN_URL },
+      { label: 'Contact', href: `mailto:${EMAIL}`, primary: true },
+    ],
   },
   now: {
     label: 'Now',
