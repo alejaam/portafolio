@@ -169,7 +169,7 @@ export const en: Content = {
         label: 'Before AI',
         note: 'What I wrote and ran myself.',
         groups: [
-          { label: 'Languages', items: [{ name: 'Go', icon: 'go' }, { name: 'JavaScript', icon: 'javascript' }, { name: 'SQL', wordmark: true }, { name: 'Bash', icon: 'gnubash' }] },
+          { label: 'Languages', items: [{ name: 'Go', icon: 'go' }, { name: 'JavaScript', icon: 'javascript' }, { name: 'SQL', icon: 'database' }, { name: 'Bash', icon: 'gnubash' }] },
           { label: 'Frontend', items: [{ name: 'React', icon: 'react' }, { name: 'Vite', icon: 'vite' }] },
           { label: 'Databases', items: [{ name: 'PostgreSQL', icon: 'postgresql' }, { name: 'MongoDB', icon: 'mongodb' }, { name: 'SQLite', icon: 'sqlite' }] },
           {

@@ -169,7 +169,7 @@ export const es: Content = {
         label: 'Antes de la IA',
         note: 'Lo que escribí y operé directamente.',
         groups: [
-          { label: 'Lenguajes', items: [{ name: 'Go', icon: 'go' }, { name: 'JavaScript', icon: 'javascript' }, { name: 'SQL', wordmark: true }, { name: 'Bash', icon: 'gnubash' }] },
+          { label: 'Lenguajes', items: [{ name: 'Go', icon: 'go' }, { name: 'JavaScript', icon: 'javascript' }, { name: 'SQL', icon: 'database' }, { name: 'Bash', icon: 'gnubash' }] },
           { label: 'Frontend', items: [{ name: 'React', icon: 'react' }, { name: 'Vite', icon: 'vite' }] },
           { label: 'Bases de datos', items: [{ name: 'PostgreSQL', icon: 'postgresql' }, { name: 'MongoDB', icon: 'mongodb' }, { name: 'SQLite', icon: 'sqlite' }] },
           {

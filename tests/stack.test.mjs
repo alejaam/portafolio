@@ -83,7 +83,7 @@ for (const lang of ['es', 'en']) {
 }
 
 const LOGOS = {
-  before: ['Go', 'JavaScript', 'Bash', 'React', 'Vite', 'PostgreSQL', 'MongoDB', 'SQLite', 'GitHub Actions'],
+  before: ['Go', 'JavaScript', 'SQL', 'Bash', 'React', 'Vite', 'PostgreSQL', 'MongoDB', 'SQLite', 'GitHub Actions'],
   ai: ['MCP', 'Traefik', 'Tailscale'],
 };
 
