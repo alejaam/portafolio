@@ -29,6 +29,7 @@ export interface Content {
   sections: {
     projects: { id: string; label: string };
     about: { id: string; label: string };
+    stack: { id: string; label: string };
     experience: { id: string; label: string };
     contact: { id: string; label: string };
   };
@@ -92,8 +93,17 @@ export interface Content {
   };
   stack: {
     label: string;
-    main: string;
-    items: string[];
+    /** Dos épocas: lo que Boss escribió y operó directamente, y cómo trabaja con IA. */
+    eras: {
+      id: 'before' | 'ai';
+      label: string;
+      note: string;
+      groups: {
+        label: string;
+        /** `text` es opcional: una frase que explica la práctica. Sin niveles ni porcentajes. */
+        items: { name: string; text?: string }[];
+      }[];
+    }[];
   };
   contact: {
     terminal: { alt: string; lines: string[] };

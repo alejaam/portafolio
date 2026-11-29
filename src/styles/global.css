@@ -168,9 +168,18 @@ a {
 }
 
 @media (min-width: 960px) {
-  .row--hero,
-  .row--about {
+  .row--hero {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .row--stack {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+  }
+  .cell--about {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+  .cell--about > .label {
+    grid-column: 1 / -1;
   }
   .row--contact {
     grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
@@ -586,21 +595,75 @@ body:has(dialog[open]) {
 }
 
 .cell--stack {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.stack__note {
+  max-width: 48ch;
+}
+
+.stack__group {
+  display: grid;
+  gap: 10px;
+}
+
+.tech-list {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
 }
 
-.stack__main {
-  font-size: clamp(64px, 8vw, 104px);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: -0.05em;
+.tech {
+  display: grid;
+  gap: 2px;
+  padding: 8px 14px;
+  border: var(--line) solid var(--c-ink);
+  background: var(--c-bg);
+  color: var(--c-ink);
+  transition:
+    border-color 150ms,
+    background-color 150ms,
+    color 150ms;
+}
+.tech__name {
+  font-weight: 500;
+}
+.tech__text {
+  font-size: 14px;
+}
+.cell--ink .tech {
+  border-color: var(--c-on-ink);
+  background: transparent;
+  color: var(--c-on-ink);
 }
 
-.stack__list li {
-  padding-block: 8px;
-  border-top: var(--line) solid var(--c-line-soft);
+/* Con ratón, las tecnologías se ven apagadas y se iluminan al pasar el cursor.
+   En pantallas táctiles no hay hover: se muestran encendidas todo el tiempo. */
+@media (hover: hover) {
+  .tech {
+    border-color: var(--c-line-soft);
+    color: var(--c-text-muted);
+  }
+  .cell--ink .tech {
+    border-color: rgb(255 255 255 / 0.25);
+    color: rgb(255 255 255 / 0.6);
+  }
+  .tech:hover,
+  .cell--ink .tech:hover {
+    border-color: var(--c-ink);
+    background: var(--c-accent);
+    color: var(--c-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech {
+    transition: none;
+  }
 }
 
 /* ───────── Contacto ───────── */

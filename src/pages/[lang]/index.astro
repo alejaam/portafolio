@@ -85,22 +85,51 @@ const { hero, now, about, stats, projects, experience, stack, contact, sections 
       </ul>
     </section>
 
-    {/* 5. Sobre mí + con qué trabajo */}
+    {/* 5. Sobre mí */}
     <div class="row row--about" data-row="about">
       <section class="cell cell--about" id={sections.about.id} aria-labelledby="about-title">
         <h2 class="label" id="about-title">{sections.about.label}</h2>
         {about.paragraphs.map((text) => <p class="about__text">{text}</p>)}
       </section>
-      <section class="cell cell--alt cell--stack" aria-labelledby="stack-title">
-        <h2 class="label" id="stack-title">{stack.label}</h2>
-        <p class="stack__main">{stack.main}</p>
-        <ul class="stack__list">
-          {stack.items.map((item) => <li>{item}</li>)}
-        </ul>
-      </section>
     </div>
 
-    {/* 6. Experiencia */}
+    {/* 6. Stack: antes de la IA / con IA */}
+    <div class="row row--stack" id={sections.stack.id} data-row="stack">
+      <h2 class="sr-only">{stack.label}</h2>
+      {
+        stack.eras.map((era) => (
+          <section
+            class:list={['cell', 'cell--stack', { 'cell--ink': era.id === 'ai' }]}
+            data-era={era.id}
+            aria-labelledby={`stack-${era.id}-title`}
+          >
+            <h3 class="label" id={`stack-${era.id}-title`}>{era.label}</h3>
+            <p class="stack__note">{era.note}</p>
+            {era.groups.map((group) => (
+              <div class="stack__group">
+                <h4 class="label">{group.label}</h4>
+                <ul class="tech-list">
+                  {group.items.map((item) => (
+                    <li class="tech">
+                      {item.text ? (
+                        <>
+                          <span class="tech__name">{item.name}</span>
+                          <span class="tech__text">{item.text}</span>
+                        </>
+                      ) : (
+                        item.name
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+
+    {/* 7. Experiencia */}
     <div class="row row--experience" data-row="experience">
       <section class="cell cell--experience" id={sections.experience.id} aria-labelledby="experience-title">
         <h2 class="label" id="experience-title">{sections.experience.label}</h2>
@@ -123,7 +152,7 @@ const { hero, now, about, stats, projects, experience, stack, contact, sections 
     </div>
 
 
-    {/* 7. Contacto */}
+    {/* 8. Contacto */}
     <section class="row row--contact" id={sections.contact.id} aria-labelledby="contact-title" data-row="contact">
       <h2 class="sr-only" id="contact-title">{sections.contact.label}</h2>
       <div class="cell cell--terminal" role="img" aria-label={contact.terminal.alt}>
