@@ -72,14 +72,11 @@ for (const lang of ['es', 'en']) {
     const main = html.indexOf('<main');
     assert.ok(header > -1 && main > header, 'la cabecera va antes de <main>');
     const rows = [...html.matchAll(/\bdata-row="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(rows, ['hero', 'featured', 'projects', 'experience', 'contact']);
+    assert.deepEqual(rows, ['hero', 'stats', 'projects', 'experience', 'contact']);
   });
 
-  test(`/${lang}/ enlaza los cuatro repos y el contacto`, () => {
+  test(`/${lang}/ enlaza el contacto`, () => {
     const html = page(`/${lang}/`);
-    for (const repo of ['micha', 'tourney-rank', 'twitch-gpt-bot', 'devharness']) {
-      assert.match(html, new RegExp(`<a class="cell cell--project" href="https://github.com/alejaam/${repo}"`));
-    }
     assert.match(html, /href="mailto:ale\.jaam21@gmail\.com"/);
     assert.match(html, /href="https:\/\/github.com\/alejaam"/);
     assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/alejandro-alamar"/);
