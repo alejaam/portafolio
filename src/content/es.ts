@@ -5,20 +5,20 @@ import {
 } from './contact';
 import type { Content } from './types';
 
-/** PENDIENTE: proyecto y resultado medible del puesto actual (lo entrega Javier). */
+/** PENDIENTE: proyecto y resultado medible del puesto actual (lo entrega Alejandro). */
 const PENDIENTE_PUESTO_ACTUAL = '[pendiente: proyecto y resultado medible]';
 
 export const es: Content = {
   lang: 'es',
   meta: {
-    title: 'Javier Alamar · Backend Engineer en Go',
+    title: 'Alejandro Alamar · Backend Engineer en Go',
     description:
-      'Javier Alamar, Software Engineer backend en Go. Más de cinco años en Mercado Libre y herramientas que ponen a agentes de IA a programar.',
+      'Alejandro Alamar, Backend Engineer en Go. Más de cinco años construyendo sistemas de alta demanda en Mercado Libre y herramientas que ponen a agentes de IA a programar.',
     skipLabel: 'Saltar al contenido',
   },
   header: {
-    name: 'Javier Alamar',
-    homeLabel: 'Javier Alamar, inicio',
+    name: 'Alejandro Alamar',
+    homeLabel: 'Alejandro Alamar, inicio',
     navLabel: 'Secciones',
     langSwitchLabel: 'Idioma',
     langNames: { es: 'Español', en: 'English' },
@@ -29,9 +29,17 @@ export const es: Content = {
     contact: { id: 'contacto', label: 'Contacto' },
   },
   hero: {
-    label: 'Software Engineer · Backend · Go',
-    title: 'Backend en Go para sistemas que usan millones de personas.',
-    lead: 'Llevo más de cinco años en Mercado Libre. Fuera del trabajo construyo herramientas que ponen a agentes de IA a programar.',
+    label: 'Backend Engineer · Go',
+    title: 'Alejandro Alamar',
+    value:
+      'Entiendo el problema antes de proponer una solución, y entrego algo que funciona primero para ir mejorándolo después.',
+    support:
+      'Más de cinco años construyendo y manteniendo sistemas de alta demanda en Mercado Libre, hoy como Software Engineer.',
+    actions: [
+      { label: 'GitHub', href: GITHUB_URL },
+      { label: 'LinkedIn', href: LINKEDIN_URL },
+      { label: 'Contacto', href: `mailto:${EMAIL}`, primary: true },
+    ],
   },
   now: {
     label: 'Ahora',

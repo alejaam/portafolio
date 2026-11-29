@@ -309,7 +309,22 @@ a {
   letter-spacing: -0.035em;
 }
 
-.hero__lead {
+.hero__value {
+  max-width: 34ch;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+}
+
+.hero__support {
   max-width: 46ch;
   font-size: clamp(17px, 1.6vw, 20px);
   color: var(--c-text-muted);
@@ -395,6 +410,9 @@ a {
 .button:hover {
   background: var(--c-ink);
   color: var(--c-on-ink);
+}
+.button--outline {
+  background: transparent;
 }
 
 .cell--stat {

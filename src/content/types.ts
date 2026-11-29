@@ -33,8 +33,14 @@ export interface Content {
   };
   hero: {
     label: string;
+    /** Nombre: es el h1 de la página. */
     title: string;
-    lead: string;
+    /** Propuesta de valor, en una frase. */
+    value: string;
+    /** Dato verificable que respalda la propuesta. */
+    support: string;
+    /** Botones, en este orden. El del CV se agrega cuando exista la página. */
+    actions: { label: string; href: string; primary?: boolean }[];
   };
   now: {
     label: string;

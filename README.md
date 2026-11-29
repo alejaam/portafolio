@@ -1,6 +1,6 @@
 # portafolio
 
-Portafolio personal de Javier Alamar, Software Engineer backend en Go. Es un sitio estático hecho con [Astro](https://astro.build), en español (`/es/`) e inglés (`/en/`).
+Portafolio personal de Alejandro Alamar, Backend Engineer en Go. Es un sitio estático hecho con [Astro](https://astro.build), en español (`/es/`) e inglés (`/en/`).
 
 ## Requisitos
 
