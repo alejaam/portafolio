@@ -324,7 +324,7 @@ a {
   list-style: none;
 }
 
-.hero__lead {
+.hero__support {
   max-width: 46ch;
   font-size: clamp(17px, 1.6vw, 20px);
   color: var(--c-text-muted);
