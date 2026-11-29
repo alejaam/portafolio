@@ -106,3 +106,14 @@ for (const lang of ['es', 'en']) {
     }
   });
 }
+
+for (const lang of ['es', 'en']) {
+  test(`/${lang}/ la fila del stack es una región con nombre, ligada a su encabezado`, () => {
+    const html = page(lang);
+    const open = html.match(/<section[^>]*class="row row--stack"[^>]*>/);
+    assert.ok(open, 'la fila del stack debe ser un <section>');
+    const labelled = open[0].match(/aria-labelledby="([^"]+)"/)?.[1];
+    assert.ok(labelled, 'falta aria-labelledby');
+    assert.match(html, new RegExp(`<h2[^>]*\\bid="${labelled}"`));
+  });
+}

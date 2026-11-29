@@ -95,8 +95,8 @@ const { hero, now, about, stats, projects, experience, stack, contact, sections 
     </div>
 
     {/* 6. Stack: antes de la IA / con IA */}
-    <div class="row row--stack" id={sections.stack.id} data-row="stack">
-      <h2 class="sr-only">{stack.label}</h2>
+    <section class="row row--stack" id={sections.stack.id} aria-labelledby="stack-title" data-row="stack">
+      <h2 class="sr-only" id="stack-title">{stack.label}</h2>
       {
         stack.eras.map((era) => (
           <section
@@ -136,7 +136,7 @@ const { hero, now, about, stats, projects, experience, stack, contact, sections 
           </section>
         ))
       }
-    </div>
+    </section>
 
     {/* 7. Experiencia */}
     <div class="row row--experience" data-row="experience">
