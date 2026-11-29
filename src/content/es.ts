@@ -169,9 +169,8 @@ export const es: Content = {
       alt: 'Salida decorativa de una terminal: go test ./... pasa en todos los paquetes.',
       lines: [
         '$ go test ./...',
-        'ok   micha/internal/expense     0.412s',
-        'ok   tourney-rank/ranking       0.388s',
-        'ok   twitch-gpt-bot/bot         0.127s',
+        'ok   micha/internal/domain/expense        0.412s',
+        'ok   twitch-gpt-bot/internal/ratelimit    0.127s',
         'PASS',
       ],
     },

@@ -69,3 +69,9 @@ test('/en/ no arrastra el texto de los pop-ups en español', () => {
     assert.doesNotMatch(en, new RegExp(es));
   }
 });
+
+for (const lang of ['es', 'en']) {
+  test(`/${lang}/ la terminal decorativa no menciona proyectos que ya no se muestran`, () => {
+    assert.doesNotMatch(page(lang), /tourney-rank|devharness/);
+  });
+}

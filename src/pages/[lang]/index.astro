@@ -191,8 +191,16 @@ const { hero, now, stats, projects, experience, stack, contact, sections } = con
   document.querySelectorAll<HTMLDialogElement>('dialog.project-dialog').forEach((dialog) => {
     dialog.addEventListener('click', (event) => {
       const target = event.target as HTMLElement;
-      // Cierra con el botón o al hacer clic en el fondo (fuera del contenido).
-      if (target === dialog || target.closest('[data-close]')) dialog.close();
+      // Cierra con el botón o al hacer clic en el fondo. Para el fondo no basta
+      // `target === dialog`: en Firefox la scrollbar del <dialog> también lo
+      // dispara, así que se comprueba que el clic cayó fuera de su rectángulo.
+      const rect = dialog.getBoundingClientRect();
+      const outside =
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom;
+      if ((target === dialog && outside) || target.closest('[data-close]')) dialog.close();
     });
   });
 </script>
