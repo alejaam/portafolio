@@ -169,12 +169,12 @@ export const en: Content = {
         label: 'Before AI',
         note: 'What I wrote and ran myself.',
         groups: [
-          { label: 'Languages', items: [{ name: 'Go' }, { name: 'JavaScript' }, { name: 'SQL' }, { name: 'Bash' }] },
-          { label: 'Frontend', items: [{ name: 'React' }, { name: 'Vite' }] },
-          { label: 'Databases', items: [{ name: 'PostgreSQL' }, { name: 'MongoDB' }, { name: 'SQLite' }] },
+          { label: 'Languages', items: [{ name: 'Go', icon: 'go' }, { name: 'JavaScript', icon: 'javascript' }, { name: 'SQL', wordmark: true }, { name: 'Bash', icon: 'gnubash' }] },
+          { label: 'Frontend', items: [{ name: 'React', icon: 'react' }, { name: 'Vite', icon: 'vite' }] },
+          { label: 'Databases', items: [{ name: 'PostgreSQL', icon: 'postgresql' }, { name: 'MongoDB', icon: 'mongodb' }, { name: 'SQLite', icon: 'sqlite' }] },
           {
             label: 'Cloud & DevOps',
-            items: [{ name: 'Docker' }, { name: 'Docker Compose' }, { name: 'GitHub Actions' }],
+            items: [{ name: 'Docker & Compose', icon: 'docker' }, { name: 'GitHub Actions', icon: 'githubactions' }],
           },
           {
             label: 'Testing & quality',
@@ -200,10 +200,10 @@ export const en: Content = {
             items: [
               { name: 'Context', text: 'AGENTS.md, skills and memory.' },
               { name: 'Harness', text: 'Isolated sandbox, per-run locks and CI as a gate.' },
-              { name: 'MCP', text: 'My own server in Go.' },
+              { name: 'MCP', icon: 'modelcontextprotocol', text: 'My own server in Go.' },
             ],
           },
-          { label: 'Home lab', items: [{ name: 'Dokploy' }, { name: 'Traefik' }, { name: 'Tailscale' }] },
+          { label: 'Home lab', items: [{ name: 'Dokploy', wordmark: true }, { name: 'Traefik', icon: 'traefikproxy' }, { name: 'Tailscale', icon: 'tailscale' }] },
         ],
       },
     ],

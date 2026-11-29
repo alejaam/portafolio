@@ -1,3 +1,5 @@
+import type { IconId } from './icons';
+
 export type Lang = 'es' | 'en';
 
 /** Enlace con texto visible. */
@@ -100,8 +102,12 @@ export interface Content {
       note: string;
       groups: {
         label: string;
-        /** `text` es opcional: una frase que explica la práctica. Sin niveles ni porcentajes. */
-        items: { name: string; text?: string }[];
+        /**
+         * `text`: frase que explica la práctica. `icon`: logo de la herramienta (ver icons.ts).
+         * `wordmark`: herramienta sin logo en el set; se muestra su nombre en un tile del mismo tamaño.
+         * Sin niveles ni porcentajes.
+         */
+        items: { name: string; text?: string; icon?: IconId; wordmark?: boolean }[];
       }[];
     }[];
   };

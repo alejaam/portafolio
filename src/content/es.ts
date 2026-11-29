@@ -169,12 +169,12 @@ export const es: Content = {
         label: 'Antes de la IA',
         note: 'Lo que escribí y operé directamente.',
         groups: [
-          { label: 'Lenguajes', items: [{ name: 'Go' }, { name: 'JavaScript' }, { name: 'SQL' }, { name: 'Bash' }] },
-          { label: 'Frontend', items: [{ name: 'React' }, { name: 'Vite' }] },
-          { label: 'Bases de datos', items: [{ name: 'PostgreSQL' }, { name: 'MongoDB' }, { name: 'SQLite' }] },
+          { label: 'Lenguajes', items: [{ name: 'Go', icon: 'go' }, { name: 'JavaScript', icon: 'javascript' }, { name: 'SQL', wordmark: true }, { name: 'Bash', icon: 'gnubash' }] },
+          { label: 'Frontend', items: [{ name: 'React', icon: 'react' }, { name: 'Vite', icon: 'vite' }] },
+          { label: 'Bases de datos', items: [{ name: 'PostgreSQL', icon: 'postgresql' }, { name: 'MongoDB', icon: 'mongodb' }, { name: 'SQLite', icon: 'sqlite' }] },
           {
             label: 'Cloud y DevOps',
-            items: [{ name: 'Docker' }, { name: 'Docker Compose' }, { name: 'GitHub Actions' }],
+            items: [{ name: 'Docker y Compose', icon: 'docker' }, { name: 'GitHub Actions', icon: 'githubactions' }],
           },
           {
             label: 'Testing y calidad',
@@ -200,10 +200,10 @@ export const es: Content = {
             items: [
               { name: 'Contexto', text: 'AGENTS.md, skills y memoria.' },
               { name: 'Harness', text: 'Sandbox aislado, bloqueos por ejecución y CI como compuerta.' },
-              { name: 'MCP', text: 'Servidor propio en Go.' },
+              { name: 'MCP', icon: 'modelcontextprotocol', text: 'Servidor propio en Go.' },
             ],
           },
-          { label: 'Home lab', items: [{ name: 'Dokploy' }, { name: 'Traefik' }, { name: 'Tailscale' }] },
+          { label: 'Home lab', items: [{ name: 'Dokploy', wordmark: true }, { name: 'Traefik', icon: 'traefikproxy' }, { name: 'Tailscale', icon: 'tailscale' }] },
         ],
       },
     ],

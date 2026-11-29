@@ -641,6 +641,59 @@ body:has(dialog[open]) {
   color: var(--c-on-ink);
 }
 
+/* Logo con haz de luz: el contorno es el "cable"; al activarlo, un tramo
+   brillante lo recorre y el relleno se enciende. */
+.tech--logo,
+.tech--word {
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  min-width: 104px;
+  min-height: 118px;
+  padding: 14px 10px 10px;
+  text-align: center;
+}
+.tech__word {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 500;
+}
+.tech--logo .tech__name {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 400;
+}
+.tech__icon {
+  width: 44px;
+  height: 44px;
+  overflow: visible;
+}
+.tech__base {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.3;
+  stroke-linejoin: round;
+  transition:
+    fill-opacity 400ms 250ms,
+    stroke-opacity 250ms;
+}
+.tech__beam {
+  fill: none;
+  stroke: var(--c-accent);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 10 90;
+  stroke-dashoffset: 10;
+  opacity: 0;
+}
+
+@keyframes tech-beam {
+  to {
+    stroke-dashoffset: -90;
+  }
+}
+
 /* Con ratón, las tecnologías se ven apagadas y se iluminan al pasar el cursor.
    En pantallas táctiles no hay hover: se muestran encendidas todo el tiempo. */
 @media (hover: hover) {
@@ -652,17 +705,45 @@ body:has(dialog[open]) {
     border-color: rgb(255 255 255 / 0.25);
     color: rgb(255 255 255 / 0.6);
   }
-  .tech:hover,
-  .cell--ink .tech:hover {
+  .tech:not(.tech--logo):not(.tech--word):hover,
+  .cell--ink .tech:not(.tech--logo):not(.tech--word):hover {
     border-color: var(--c-ink);
     background: var(--c-accent);
     color: var(--c-ink);
+  }
+  .tech--logo .tech__base {
+    fill-opacity: 0.1;
+    stroke-opacity: 0.6;
+  }
+  .tech--logo:hover,
+  .tech--word:hover {
+    border-color: var(--c-ink);
+    color: var(--c-ink);
+  }
+  .cell--ink .tech--logo:hover,
+  .cell--ink .tech--word:hover {
+    border-color: var(--c-on-ink);
+    color: var(--c-on-ink);
+  }
+  .tech--logo:hover .tech__base {
+    fill-opacity: 1;
+    stroke-opacity: 1;
+  }
+  .tech--logo:hover .tech__beam {
+    opacity: 1;
+    animation: tech-beam 1.6s linear infinite;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tech {
     transition: none;
+  }
+  .tech__base {
+    transition: none;
+  }
+  .tech__beam {
+    animation: none;
   }
 }
 

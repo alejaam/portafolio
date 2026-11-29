@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import { getContent, LANGS, type Lang } from '../../content';
+import { ICONS } from '../../content/icons';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export const getStaticPaths = (() =>
@@ -110,11 +111,19 @@ const { hero, now, about, stats, projects, experience, stack, contact, sections 
                 <h4 class="label">{group.label}</h4>
                 <ul class="tech-list">
                   {group.items.map((item) => (
-                    <li class="tech">
-                      {item.text ? (
+                    <li class:list={['tech', { 'tech--logo': item.icon, 'tech--word': item.wordmark }]}>
+                      {item.icon && (
+                        <svg class="tech__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                          <path class="tech__base" d={ICONS[item.icon]} />
+                          <path class="tech__beam" d={ICONS[item.icon]} pathLength="100" />
+                        </svg>
+                      )}
+                      {item.wordmark ? (
+                        <span class="tech__word">{item.name}</span>
+                      ) : item.text || item.icon ? (
                         <>
                           <span class="tech__name">{item.name}</span>
-                          <span class="tech__text">{item.text}</span>
+                          {item.text && <span class="tech__text">{item.text}</span>}
                         </>
                       ) : (
                         item.name

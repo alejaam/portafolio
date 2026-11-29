@@ -53,3 +53,14 @@ test('cada fuente declarada o precargada existe en public/fonts/ y es woff2', ()
     assert.equal(head, 'wOF2', `${u} no es un woff2 válido`);
   }
 });
+
+test('el haz de luz de los logos se anima con @keyframes y se apaga con reduced-motion', () => {
+  assert.match(css, /@keyframes\s+tech-beam/);
+  const reduced = css.match(/@media \(prefers-reduced-motion: reduce\)\s*{[\s\S]*?}\s*}/g) ?? [];
+  assert.ok(reduced.some((b) => /tech__beam/.test(b) && /animation:\s*none/.test(b)), 'reduced-motion apaga el haz');
+});
+
+test('el efecto de apagado solo aplica con hover real', () => {
+  const hover = css.match(/@media \(hover: hover\)\s*{[\s\S]*?\n}\n/g) ?? [];
+  assert.ok(hover.some((b) => /\.tech__beam/.test(b)), 'el haz vive dentro de (hover: hover)');
+});

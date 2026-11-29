@@ -51,7 +51,8 @@ for (const lang of ['es', 'en']) {
   });
 
   test(`/${lang}/ no menciona costos ni nombres de herramientas de agentes`, () => {
-    const html = page(lang);
+    // Se ignoran los SVG: sus trazados son números y podrían coincidir por azar.
+    const html = page(lang).replace(/<svg[\s\S]*?<\/svg>/g, '');
     assert.doesNotMatch(html, /Claude Code|OpenCode|US\$|\$\s?0\.87|0\.87|d[oó]lar|dollar/i);
   });
 
