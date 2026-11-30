@@ -47,20 +47,20 @@ for (const lang of ['es', 'en']) {
     assert.deepEqual(paragraphs, c.paragraphs);
   });
 
-  test(`/${lang}/ "Con qué trabajo" va junto a "Sobre mí" y Experiencia queda sola`, () => {
+  test(`/${lang}/ "Sobre mí" ocupa su fila sola; el stack tiene la suya`, () => {
     const html = page(lang);
-    assert.match(row(html, 'about'), /cell--stack/);
-    assert.doesNotMatch(row(html, 'experience'), /cell--stack/);
+    assert.doesNotMatch(row(html, 'about'), /cell--stack/);
+    assert.match(row(html, 'stack'), /cell--stack/);
   });
 
-  test(`/${lang}/ el menú incluye "Sobre mí" entre Proyectos y Experiencia`, () => {
+  test(`/${lang}/ el menú incluye "Sobre mí" entre Proyectos y Stack`, () => {
     const html = page(lang);
     const nav = html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
     const anchors = [...nav.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
     const proj = lang === 'es' ? 'proyectos' : 'projects';
     const exp = lang === 'es' ? 'experiencia' : 'experience';
     const cont = lang === 'es' ? 'contacto' : 'contact';
-    assert.deepEqual(anchors, [proj, c.id, exp, cont]);
+    assert.deepEqual(anchors, [proj, c.id, 'stack', exp, cont]);
   });
 }
 

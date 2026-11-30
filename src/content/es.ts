@@ -26,6 +26,7 @@ export const es: Content = {
   sections: {
     projects: { id: 'proyectos', label: 'Proyectos' },
     about: { id: 'sobre-mi', label: 'Sobre mí' },
+    stack: { id: 'stack', label: 'Stack' },
     experience: { id: 'experiencia', label: 'Experiencia' },
     contact: { id: 'contacto', label: 'Contacto' },
   },
@@ -161,15 +162,50 @@ export const es: Content = {
     ],
   },
   stack: {
-    label: 'Con qué trabajo',
-    main: 'Go',
-    items: [
-      'Arquitectura de software',
-      'Cómputo en la nube',
-      'PostgreSQL · MongoDB · SQL',
-      'Docker',
-      'Agentes de IA · MCP',
-      'React, cuando hace falta',
+    label: 'Stack tecnológico',
+    eras: [
+      {
+        id: 'before',
+        label: 'Antes de la IA',
+        note: 'Lo que escribí y operé directamente.',
+        groups: [
+          { label: 'Lenguajes', items: [{ name: 'Go', icon: 'go' }, { name: 'JavaScript', icon: 'javascript' }, { name: 'SQL', icon: 'database' }, { name: 'Bash', icon: 'gnubash' }] },
+          { label: 'Frontend', items: [{ name: 'React', icon: 'react' }, { name: 'Vite', icon: 'vite' }] },
+          { label: 'Bases de datos', items: [{ name: 'PostgreSQL', icon: 'postgresql' }, { name: 'MongoDB', icon: 'mongodb' }, { name: 'SQLite', icon: 'sqlite' }] },
+          {
+            label: 'Cloud y DevOps',
+            items: [{ name: 'Docker y Compose', icon: 'docker' }, { name: 'GitHub Actions', icon: 'githubactions' }],
+          },
+          {
+            label: 'Testing y calidad',
+            items: [{ name: 'Pruebas automatizadas' }, { name: 'Pruebas sobre el build' }, { name: 'Análisis estático' }],
+          },
+        ],
+      },
+      {
+        id: 'ai',
+        label: 'Con IA',
+        note: 'Mi rol cambió: de escribir cada línea a definir qué se construye, cómo se verifica y revisar lo que entregan los agentes.',
+        groups: [
+          {
+            label: 'Flujo de trabajo',
+            items: [
+              { name: 'TDD', text: 'La prueba primero; el agente implementa hasta que pasa.' },
+              { name: 'Especificaciones', text: 'Un issue con la especificación entra, un PR sale.' },
+              { name: 'Revisión', text: 'Análisis estático, un segundo modelo y prueba humana.' },
+            ],
+          },
+          {
+            label: 'Agentes',
+            items: [
+              { name: 'Contexto', text: 'AGENTS.md, skills y memoria.' },
+              { name: 'Harness', text: 'Sandbox aislado, bloqueos por ejecución y CI como compuerta.' },
+              { name: 'MCP', icon: 'modelcontextprotocol', text: 'Servidor propio en Go.' },
+            ],
+          },
+          { label: 'Home lab', items: [{ name: 'Dokploy', wordmark: true }, { name: 'Traefik', icon: 'traefikproxy' }, { name: 'Tailscale', icon: 'tailscale' }] },
+        ],
+      },
     ],
   },
   contact: {

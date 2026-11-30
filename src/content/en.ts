@@ -26,6 +26,7 @@ export const en: Content = {
   sections: {
     projects: { id: 'projects', label: 'Projects' },
     about: { id: 'about', label: 'About' },
+    stack: { id: 'stack', label: 'Stack' },
     experience: { id: 'experience', label: 'Experience' },
     contact: { id: 'contact', label: 'Contact' },
   },
@@ -161,15 +162,50 @@ export const en: Content = {
     ],
   },
   stack: {
-    label: 'What I work with',
-    main: 'Go',
-    items: [
-      'Software architecture',
-      'Cloud computing',
-      'PostgreSQL · MongoDB · SQL',
-      'Docker',
-      'AI agents · MCP',
-      'React, when it’s needed',
+    label: 'Tech stack',
+    eras: [
+      {
+        id: 'before',
+        label: 'Before AI',
+        note: 'What I wrote and ran myself.',
+        groups: [
+          { label: 'Languages', items: [{ name: 'Go', icon: 'go' }, { name: 'JavaScript', icon: 'javascript' }, { name: 'SQL', icon: 'database' }, { name: 'Bash', icon: 'gnubash' }] },
+          { label: 'Frontend', items: [{ name: 'React', icon: 'react' }, { name: 'Vite', icon: 'vite' }] },
+          { label: 'Databases', items: [{ name: 'PostgreSQL', icon: 'postgresql' }, { name: 'MongoDB', icon: 'mongodb' }, { name: 'SQLite', icon: 'sqlite' }] },
+          {
+            label: 'Cloud & DevOps',
+            items: [{ name: 'Docker & Compose', icon: 'docker' }, { name: 'GitHub Actions', icon: 'githubactions' }],
+          },
+          {
+            label: 'Testing & quality',
+            items: [{ name: 'Automated testing' }, { name: 'Build tests' }, { name: 'Static analysis' }],
+          },
+        ],
+      },
+      {
+        id: 'ai',
+        label: 'With AI',
+        note: 'My role changed: from writing every line to defining what gets built, how it’s verified, and reviewing what agents deliver.',
+        groups: [
+          {
+            label: 'Workflow',
+            items: [
+              { name: 'TDD', text: 'Test first; the agent implements until it passes.' },
+              { name: 'Specifications', text: 'An issue with the spec goes in, a PR comes out.' },
+              { name: 'Review', text: 'Static analysis, a second model and a human test.' },
+            ],
+          },
+          {
+            label: 'Agents',
+            items: [
+              { name: 'Context', text: 'AGENTS.md, skills and memory.' },
+              { name: 'Harness', text: 'Isolated sandbox, per-run locks and CI as a gate.' },
+              { name: 'MCP', icon: 'modelcontextprotocol', text: 'My own server in Go.' },
+            ],
+          },
+          { label: 'Home lab', items: [{ name: 'Dokploy', wordmark: true }, { name: 'Traefik', icon: 'traefikproxy' }, { name: 'Tailscale', icon: 'tailscale' }] },
+        ],
+      },
     ],
   },
   contact: {

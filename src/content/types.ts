@@ -1,3 +1,5 @@
+import type { IconId } from './icons';
+
 export type Lang = 'es' | 'en';
 
 /** Enlace con texto visible. */
@@ -29,6 +31,7 @@ export interface Content {
   sections: {
     projects: { id: string; label: string };
     about: { id: string; label: string };
+    stack: { id: string; label: string };
     experience: { id: string; label: string };
     contact: { id: string; label: string };
   };
@@ -92,8 +95,21 @@ export interface Content {
   };
   stack: {
     label: string;
-    main: string;
-    items: string[];
+    /** Dos épocas: lo que Boss escribió y operó directamente, y cómo trabaja con IA. */
+    eras: {
+      id: 'before' | 'ai';
+      label: string;
+      note: string;
+      groups: {
+        label: string;
+        /**
+         * `text`: frase que explica la práctica. `icon`: logo de la herramienta (ver icons.ts).
+         * `wordmark`: herramienta sin logo en el set; se muestra su nombre en un tile del mismo tamaño.
+         * Sin niveles ni porcentajes.
+         */
+        items: { name: string; text?: string; icon?: IconId; wordmark?: boolean }[];
+      }[];
+    }[];
   };
   contact: {
     terminal: { alt: string; lines: string[] };
