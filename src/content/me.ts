@@ -1,4 +1,4 @@
-import { SITE_HOST } from './contact';
+import { SITE_HOST } from './site.js';
 
 /**
  * El portafolio como API. Esta es la única fuente del JSON: el endpoint
@@ -16,6 +16,9 @@ export const ME_LINES = [
 ];
 
 export const ME_JSON = `${ME_LINES.join('\n')}\n`;
+
+/** Los mismos datos como objeto (los usa también el JSON-LD de las páginas). */
+export const ME = JSON.parse(ME_JSON) as { name: string; role: string; stack: string[]; open_to: string[] };
 
 /** Líneas de la terminal decorativa: el comando y su respuesta. */
 export const terminalLines = (host: string = SITE_HOST): string[] => ['$ curl -s \\', `    ${host}/v1/me.json`, ...ME_LINES];

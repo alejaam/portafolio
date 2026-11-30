@@ -1,0 +1,7 @@
+# Se permite todo el rastreo: el objetivo es que buscadores y asistentes de IA
+# descubran y citen el sitio. Los rastreadores de entrenamiento también quedan
+# permitidos; para excluirlos, ver el README.
+User-agent: *
+Allow: /
+
+Sitemap: https://alejaam-dev.pages.dev/sitemap-index.xml
