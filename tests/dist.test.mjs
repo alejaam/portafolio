@@ -29,7 +29,7 @@ function langSwitch(html) {
 test('la raíz redirige a /es/', () => {
   const html = page('/');
   assert.match(html, /<meta http-equiv="refresh" content="0;\s*url=\/es\/"/);
-  assert.match(html, /<link rel="canonical" href="\/es\/"/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/alejaam-dev\.pages\.dev\/es\/"/);
 });
 
 for (const [lang, other] of [

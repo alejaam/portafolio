@@ -68,9 +68,45 @@ tests/           pruebas con node:test (rutas, sitio compilado y reglas del CSS)
 
 ## Contenido pendiente
 
-Algunos datos todavía no están y van como constantes marcadas con `PENDIENTE`; el sitio compila con ellas, pero hay que reemplazarlas antes de publicar:
+- **CV:** será una página web en formato Harvard (ES/EN), visible en el navegador e imprimible o guardable como PDF desde ahí; no habrá un PDF adjunto. Cuando exista, se agrega el botón del hero y se actualiza la prueba que hoy prohíbe enlazar `/cv/`.
+- **Capturas de los proyectos:** hoy los proyectos usan un placeholder. Cada proyecto de `src/content/{es,en}.ts` acepta un campo `image`.
+- **Logo de Dokploy:** no está en ningún set abierto; se muestra como tile de texto.
 
-- CV en PDF: por ahora no se publica. Para añadirlo, poner el PDF en `public/cv/` y un enlace en `links` de `es.ts` y `en.ts`.
-- Descripción del puesto actual: `PENDIENTE_PUESTO_ACTUAL` en `src/content/es.ts` y `PENDIENTE_CURRENT_ROLE` en `src/content/en.ts`.
+## Despliegue (Cloudflare Pages)
 
-Para encontrarlas: `grep -rn PENDIENTE src/content`.
+El sitio se publica como estático en `alejaam-dev.pages.dev`. El dominio vive en un solo lugar: `src/content/site.js` (`SITE_HOST`); de ahí salen `site` de Astro, el sitemap, los `canonical`, Open Graph, el JSON-LD y el `curl` de la terminal de contacto.
+
+1. Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** → `alejaam/portafolio`.
+2. **Project name:** `alejaam-dev`. **Production branch:** `main`.
+3. **Build command:** `pnpm build` (compila y corre las pruebas). **Output directory:** `dist`.
+4. Node lo fija `.node-version`. Si el primer build se queja de la versión, cambiarla ahí (el proyecto pide Node ≥ 22.23.4).
+
+Archivos de `public/` que Cloudflare interpreta:
+
+| Archivo | Para qué |
+|---|---|
+| `_headers` | Cabeceras de seguridad (incluye una CSP con `script-src 'self'`) y caché inmutable de `/_astro/*` y `/fonts/*`. |
+| `_redirects` | `/` → `/es/` con una redirección HTTP 302 (el `<meta refresh>` de Astro queda de respaldo). |
+| `robots.txt` | Permite todo el rastreo y declara el sitemap. |
+| `og.png` | Imagen para compartir (1200 × 630). Se regenera desde `docs/og-image.html`. |
+
+La CSP no permite scripts inline, por eso `astro.config.mjs` fija `assetsInlineLimit: 0`: el script del pop-up de proyectos sale como archivo. Una prueba (`tests/seo.test.mjs`) falla si reaparece un script inline.
+
+### Descubrimiento (buscadores y asistentes de IA)
+
+Investigación y fuentes en `docs/` del directorio personal (`2026-11-30-portafolio-indexacion-ia.md`). Resumen: no hay un truco específico para IA; importa estar bien indexado en Google y Bing, tener datos estructurados coherentes y perfiles de GitHub y LinkedIn consistentes. Después de publicar:
+
+1. Verificar el sitio en **Google Search Console** y enviar `sitemap-index.xml`.
+2. Importarlo a **Bing Webmaster Tools** (su informe "AI Performance" muestra citas en Copilot).
+3. Comprobar que ningún bot reciba un bloqueo (esto prueba reglas por User-Agent, no la verificación por IP):
+
+```bash
+for ua in "OAI-SearchBot/1.0" "Claude-SearchBot" "GPTBot/1.0" "ClaudeBot/1.0" "PerplexityBot/1.0" \
+          "Googlebot/2.1" "bingbot/2.0" "Applebot/0.1"; do
+  printf '%s -> ' "$ua"; curl -s -o /dev/null -w '%{http_code}\n' -A "$ua" https://alejaam-dev.pages.dev/es/
+done
+```
+
+Los rastreadores de entrenamiento (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended) están permitidos. Para excluirlos sin perder la búsqueda, añadir a `public/robots.txt` un bloque `User-agent: <bot>` con `Disallow: /` por cada uno.
+
+Los datos estructurados incluyen solo lo que el sitio ya muestra: sin empleador ni disponibilidad de empleo.
