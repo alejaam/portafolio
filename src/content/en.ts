@@ -76,6 +76,7 @@ export const en: Content = {
         label: 'App · finance',
         name: 'micha',
         tagline: 'Finances for shared expenses between couples, roommates or families.',
+        image: { src: '/projects/micha-saldos.webp', alt: 'micha balances screen: income-proportional settlement where Luis owes Ana $2,767.60. Sample data.' },
         description:
           'Finances for shared expenses between couples, roommates or families. Each household logs its expenses, splits them by what each person contributes, and at month end works out who owes whom.',
         stack: 'Go · React · PostgreSQL',
@@ -94,6 +95,7 @@ export const en: Content = {
         name: 'devagentx',
         status: '2026 · in progress',
         tagline: 'From a GitHub issue to a pull request ready to approve.',
+        image: { src: '/projects/devagentx-tablero.webp', alt: 'devagentx board showing the stages of a task: Backlog, Queue, Brain, Build / Loop, Test, Needs you and PR ready. Sample data.' },
         description:
           'A personal software factory: it takes a GitHub issue holding a code specification and carries it all the way to a pull request ready to approve. It makes use of the subscriptions and skills I already have installed and works with the agent harnesses I use. It does not handle general tasks, only code specifications.',
         stack: 'Go · Docker · MCP · React',
