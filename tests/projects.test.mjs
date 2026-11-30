@@ -44,11 +44,13 @@ for (const lang of ['es', 'en']) {
     assert.doesNotMatch(byId['project-devagentx'], /github\.com\/alejaam\/devagentx/);
   });
 
-  test(`/${lang}/ solo los proyectos sin captura muestran un placeholder`, () => {
+  test(`/${lang}/ solo twitch-gpt-bot, sin captura, muestra un placeholder`, () => {
     const html = page(lang);
     const n = [...html.matchAll(/class="project__image project__image--placeholder"/g)].length;
-    assert.equal(n, (SLUGS.length - 1) * 2, 'tarjeta y pop-up de micha y twitch-gpt-bot');
-    assert.match(html, /<img[^>]*src="\/projects\/devagentx-tablero\.webp"[^>]*alt="[^"]+"/);
+    assert.equal(n, 2, 'tarjeta y pop-up de twitch-gpt-bot');
+    for (const f of ['devagentx-tablero', 'micha-saldos']) {
+      assert.match(html, new RegExp(`<img[^>]*src="/projects/${f}\\.webp"[^>]*alt="[^"]+"`));
+    }
   });
 
   test(`/${lang}/ no menciona costos ni nombres de herramientas de agentes`, () => {

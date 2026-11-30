@@ -76,6 +76,7 @@ export const en: Content = {
         label: 'App · finance',
         name: 'micha',
         tagline: 'Finances for shared expenses between couples, roommates or families.',
+        image: { src: '/projects/micha-saldos.webp', alt: 'micha balances screen: income-proportional settlement where Luis owes Ana $2,767.60. Sample data.' },
         description:
           'Finances for shared expenses between couples, roommates or families. Each household logs its expenses, splits them by what each person contributes, and at month end works out who owes whom.',
         stack: 'Go · React · PostgreSQL',
