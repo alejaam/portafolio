@@ -5,9 +5,6 @@ import {
 } from './contact';
 import type { Content } from './types';
 
-/** PENDIENTE: project and measurable outcome for the current role (Alejandro provides it). */
-const PENDIENTE_CURRENT_ROLE = '[pending: project and measurable outcome]';
-
 export const en: Content = {
   lang: 'en',
   meta: {
@@ -139,25 +136,25 @@ export const en: Content = {
         dates: 'Feb 2024 — present',
         role: 'Software Engineer',
         company: 'Mercado Libre',
-        text: PENDIENTE_CURRENT_ROLE,
+        text: 'Go backend for card issuing and payments. I’ve worked on batch processes with write rate limiting and bulk operations, sized to storage limits, and on parallel file generation and upload with bounded concurrency. Also on event-driven services, migrating their persistence to NoSQL, and new delivery options for existing services, from API to file. I’ve coordinated the phased shutdown of a legacy system, with a cutoff date for consumers and traffic verification before removing each component.',
       },
       {
         dates: 'Jun 2021 — Feb 2024',
         role: 'Software Development Analyst',
         company: 'Mercado Libre',
-        text: 'Revamp and migration of the Mercado Libre Argentina site.',
+        text: 'Provider integrations and card migrations between platforms. I took part in a migration where both systems ran side by side: requests were routed by each item’s state, and the teams consuming the service didn’t have to change anything. Also in designing recovery from lost responses in card creation, built on an idempotency key, and in integrating a prepaid card provider, with routing between providers and per-country testing.',
       },
       {
         dates: 'Aug 2020 — Jun 2021',
         role: 'Junior Web Developer',
         company: 'Segmail',
-        text: 'Web development for a logistics and fulfillment company.',
+        text: 'I worked on developing and maintaining a shipping logistics platform. I integrated third-party APIs for stock management and took part in interface and user experience improvements.',
       },
       {
         dates: 'Sep 2019 — Aug 2020',
         role: 'PHP Intern',
         company: 'Master Loyalty Group',
-        text: 'Improved internal applications across frontend, backend and database.',
+        text: 'I worked on maintaining and optimizing the company’s main internal website.',
       },
     ],
   },

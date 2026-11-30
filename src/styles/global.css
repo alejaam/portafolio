@@ -590,6 +590,7 @@ body:has(dialog[open]) {
 }
 
 .job__text {
+  max-width: 72ch;
   margin-top: 4px;
   color: var(--c-text-muted);
 }
