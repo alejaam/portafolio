@@ -94,6 +94,7 @@ export const es: Content = {
         name: 'devagentx',
         status: '2026 · en curso',
         tagline: 'De un issue de GitHub a un pull request listo para aprobar.',
+        image: { src: '/projects/devagentx-tablero.webp', alt: 'Tablero de devagentx con las etapas de una tarea: Backlog, Cola, Brain, Build / Loop, Pruebo, Te necesita y PR lista. Datos de ejemplo.' },
         description:
           'Una software factory personal: toma un issue de GitHub con una especificación de código y lo lleva hasta un pull request listo para aprobar. Aprovecha las suscripciones y skills que ya tengo instalados y es compatible con los harnesses de agentes que uso. No resuelve tareas generales, solo especificaciones de código.',
         stack: 'Go · Docker · MCP · React',
