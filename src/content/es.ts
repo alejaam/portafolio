@@ -5,9 +5,6 @@ import {
 } from './contact';
 import type { Content } from './types';
 
-/** PENDIENTE: proyecto y resultado medible del puesto actual (lo entrega Alejandro). */
-const PENDIENTE_PUESTO_ACTUAL = '[pendiente: proyecto y resultado medible]';
-
 export const es: Content = {
   lang: 'es',
   meta: {
@@ -138,25 +135,25 @@ export const es: Content = {
         dates: 'feb 2024 — hoy',
         role: 'Software Engineer',
         company: 'Mercado Libre',
-        text: PENDIENTE_PUESTO_ACTUAL,
+        text: 'Backend en Go para emisión de tarjetas y pagos. He trabajado en procesos por lotes con límite de tasa de escritura y operaciones en bloque, ajustados a los límites del almacenamiento, y en la generación y subida de archivos en paralelo con concurrencia acotada. También en servicios orientados a eventos, en la migración de su persistencia a NoSQL y en nuevas formas de entrega para servicios existentes, de API a archivo. He coordinado la baja por fases de un sistema legado, con fecha de corte para los consumidores y verificación de tráfico antes de retirar cada componente.',
       },
       {
         dates: 'jun 2021 — feb 2024',
         role: 'Software Development Analyst',
         company: 'Mercado Libre',
-        text: 'Renovación del sitio de Mercado Libre Argentina y su migración.',
+        text: 'Integraciones con proveedores y migración de tarjetas entre plataformas. Participé en una migración en la que ambos sistemas convivieron: las solicitudes se enrutaban según el estado de cada elemento y los equipos que consumían el servicio no tuvieron que cambiar nada. También en el diseño de la recuperación ante respuestas perdidas en la creación de tarjetas, con una clave de idempotencia como base, y en la integración de un proveedor de tarjetas prepago, con enrutamiento entre proveedores y pruebas por país.',
       },
       {
         dates: 'ago 2020 — jun 2021',
         role: 'Web Developer Jr',
         company: 'Segmail',
-        text: 'Desarrollo web para una empresa de logística y fulfillment.',
+        text: 'Trabajé en el desarrollo y mantenimiento de una plataforma de logística de envíos. Integré APIs de terceros para la gestión de inventario y participé en mejoras de interfaz y experiencia de usuario.',
       },
       {
         dates: 'sep 2019 — ago 2020',
         role: 'Intern PHP',
         company: 'Master Loyalty Group',
-        text: 'Mejoras a aplicaciones internas: frontend, backend y base de datos.',
+        text: 'Trabajé en el mantenimiento y la optimización del sitio web interno principal.',
       },
     ],
   },
