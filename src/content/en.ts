@@ -3,6 +3,7 @@ import {
   EMAIL,
   LINKEDIN_URL,
 } from './contact';
+import { terminalLines } from './me';
 import type { Content } from './types';
 
 /** PENDIENTE: project and measurable outcome for the current role (Alejandro provides it). */
@@ -174,13 +175,8 @@ export const en: Content = {
   },
   contact: {
     terminal: {
-      alt: 'Decorative terminal output: go test ./... passes in every package.',
-      lines: [
-        '$ go test ./...',
-        'ok   micha/internal/domain/expense        0.412s',
-        'ok   twitch-gpt-bot/internal/ratelimit    0.127s',
-        'PASS',
-      ],
+      alt: 'Decorative terminal output: a curl to the site’s /v1/me.json file, which returns JSON with name, role and stack.',
+      lines: terminalLines(),
     },
     email: { label: 'Get in touch', address: EMAIL },
     linksLabel: 'Elsewhere',

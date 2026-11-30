@@ -3,6 +3,7 @@ import {
   EMAIL,
   LINKEDIN_URL,
 } from './contact';
+import { terminalLines } from './me';
 import type { Content } from './types';
 
 /** PENDIENTE: proyecto y resultado medible del puesto actual (lo entrega Alejandro). */
@@ -174,13 +175,8 @@ export const es: Content = {
   },
   contact: {
     terminal: {
-      alt: 'Salida decorativa de una terminal: go test ./... pasa en todos los paquetes.',
-      lines: [
-        '$ go test ./...',
-        'ok   micha/internal/domain/expense        0.412s',
-        'ok   twitch-gpt-bot/internal/ratelimit    0.127s',
-        'PASS',
-      ],
+      alt: 'Salida decorativa de una terminal: un curl al archivo /v1/me.json del sitio, que devuelve un JSON con nombre, rol y stack.',
+      lines: terminalLines(),
     },
     email: { label: 'Escríbeme', address: EMAIL },
     linksLabel: 'Otros enlaces',
