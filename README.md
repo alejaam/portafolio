@@ -27,7 +27,13 @@ pnpm build      # genera el sitio estático en dist/ y luego corre las pruebas
 pnpm preview    # sirve dist/ localmente para revisarlo
 ```
 
-La verificación automática corre `pnpm install --frozen-lockfile && pnpm check && pnpm build`.
+## Verificar un cambio
+
+```sh
+pnpm verify     # instala, revisa tipos, compila y corre las pruebas
+```
+
+Es el mismo comando que ejecuta GitHub en cada PR (`.github/workflows/ci.yml`). Si pasa, el cambio se puede mezclar. Las PRs van hacia `main`, que es la rama que se publica.
 
 ## Pruebas
 
